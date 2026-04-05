@@ -1,0 +1,9 @@
+build
+.vscode/*
+CMakeLists.txt
+main.cpp
+fontgen/*
+fontgen
+test/*
+test
+pico_sdk_import.cmake
