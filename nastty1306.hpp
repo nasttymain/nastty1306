@@ -179,6 +179,50 @@ uint8_t puts(const char* s){
     return 1;
 }
 
+uint8_t putvbar(uint8_t h){
+    constexpr const uint8_t vb[9] = {
+        0b00000000,
+        0b10000000,
+        0b11000000,
+        0b11100000,
+        0b11110000,
+        0b11111000,
+        0b11111100,
+        0b11111110,
+        0b11111111,
+    };
+    const uint8_t* target_char = &(vb[h]);
+    uint8_t dat[9] = {0x40, *target_char, *target_char, *target_char, *target_char, *target_char, *target_char, *target_char, *target_char};
+    if(invert_char != 0){
+        for(uint8_t i = 1; i < 9; i += 1){
+            dat[i] = ~dat[i];
+        }
+    }
+    i2c_write_blocking(i2cinst, address, dat, sizeof(dat) / sizeof(uint8_t), false);
+    cpos += 1;
+    return 1;
+}
+
+uint8_t puthbar(uint8_t h){
+    uint8_t dat[9];
+    dat[0] = 0x40;
+    for(uint8_t i = 1; i < 9; i += 1){
+        if(i - 1 < h){
+            dat[i] = 0xFF;
+        }else{
+            dat[i] = 0x00;
+        }
+    }
+    if(invert_char != 0){
+        for(uint8_t i = 1; i < 9; i += 1){
+            dat[i] = ~dat[i];
+        }
+    }
+    i2c_write_blocking(i2cinst, address, dat, sizeof(dat) / sizeof(uint8_t), false);
+    cpos += 1;
+    return 1;
+}
+
 void invert_character(uint8_t will_invert){
     invert_char = will_invert;
 }
